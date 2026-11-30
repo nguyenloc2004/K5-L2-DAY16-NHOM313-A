@@ -119,66 +119,7 @@ lab16/
 
 ## 3. Phân công & milestone
 
-### Vai
-
-| Thành viên | Vai | Sở hữu | Mục báo cáo |
-|---|---|---|---|
-| **Minh Thắng** (trưởng nhóm) | Kiểm chứng, báo cáo & điều phối | `04_verify.py`, `05_report.py`, `A/evidence/selected.csv`, `A/README.md` | Đối chứng và kết quả · Demo và đóng góp |
-| **Hùng Nguyễn** | Detector & hạ tầng | `config.py`, `02_run_detector.py`, `requirements.txt`, `notebooks/demo.ipynb` | Cài đặt và chạy lại |
-| **Hữu Lộc** | Phương pháp (P1–P3) | `utils.py`, `03_score_and_select.py` | Vấn đề và nghiên cứu · Phân tích lỗi |
-| **Văn Nhất** | Dữ liệu & quyền | `01_prepare_data.py`, `A/data_manifest.csv`, `A/submission.json`, `A/evidence/figures/` | Dữ liệu và quyền sử dụng |
-
-Thắng **không viết proposed**, nên phần kiểm chứng khách quan hơn.
-
-### Milestone
-
-**M1 · Khởi động** (mốc H+1h)
-- [ ] Cả nhóm: đọc mục 0, thống nhất định nghĩa (người nhỏ < 32 px, conf 0.30, IoU 0.50, K = 50).
-- [ ] Hùng: tạo Colab/venv Python 3.11, viết `config.py`, `requirements.txt`.
-- [ ] Nhất: tải `val2017` + annotations lên Drive chung.
-- [ ] Lộc: đọc COCO paper + SAHI; viết `utils.py` (`iou`, `match`) kèm 3 test tay.
-- [ ] Thắng: đọc kỹ `A/README.md`, dựng dàn ý báo cáo + bảng kết quả rỗng.
-
-**M2 · Dữ liệu & dự đoán** (mốc H+3h · cần M1)
-- [ ] Nhất: chọn 300 dev + 1000 pool (seed 16), sinh `data_manifest.csv` (giấy phép từng ảnh, checksum), chạy `check.py A`.
-- [ ] Hùng: chạy YOLO conf = 0.05 + SAHI trên dev & pool → `outputs/preds_*.json`, chia sẻ qua Drive.
-- [ ] Lộc: hàm `is_failure()` dùng GT; hàm điểm P1, P2 (test trên dữ liệu giả trước).
-- [ ] Thắng: `04_verify.py` chạy được với dữ liệu giả.
-
-**M3 · Chốt phương pháp trên DEV** (mốc H+4.5h · cần M2)
-- [ ] Lộc: đo P1, P2, (P3), P1+P2 trên dev → chọn proposed chính.
-- [ ] Hùng: (tùy chọn) embedding CLIP cho P3.
-- [ ] Nhất: điền đầy đủ `submission.json` protocol; viết mục "Dữ liệu và quyền".
-- [ ] Thắng: review chéo `utils.py`, kiểm tay 5 ảnh dev.
-
-**M4 · Khóa danh sách → Kiểm chứng** (mốc H+5.5h · cần M3)
-- [ ] Lộc: chạy `03_score_and_select.py` trên pool → `locked_lists.csv` → **commit + push "khóa danh sách"**.
-- [ ] Thắng: *chỉ sau commit khóa* chạy `04_verify.py` → `selected.csv`; `check.py A` sạch.
-- [ ] Hùng: bắt đầu `demo.ipynb` (~10 ảnh).
-- [ ] Nhất: kiểm tay ~10 ảnh trong danh sách, ghi lỗi nhãn GT nếu có.
-
-**M5 · Kết quả & minh họa** (mốc H+6.5h · cần M4)
-- [ ] Thắng: bảng chính, bảng phụ P1–P3, đường cong theo K.
-- [ ] Lộc: phân tích ≥ 1 ca proposed chọn sai; viết mục "Vấn đề và nghiên cứu".
-- [ ] Nhất: ≥ 3 ảnh minh họa (chỉ `share_allowed=yes`, ghi công tác giả).
-- [ ] Hùng: demo < 2 phút; viết mục "Cài đặt và chạy lại".
-
-**M6 · Nộp bài** (mốc H+7.5h)
-- [ ] Thắng: ráp báo cáo 6 mục, bảng đóng góp, đối chiếu số liệu với output script.
-- [ ] Nhất: `group_id=NHOM313`, `status=completed`, `check.py A` lần cuối.
-- [ ] Hùng: clone repo mới về chạy thử demo; kiểm quyền xem của người chấm.
-- [ ] Lộc: tập dượt demo + giải thích ca sai.
-- [ ] Cả nhóm: review chéo 15', push, gửi link theo Lab Coach.
-
-```
-M1 ──► M2 ──► M3 ──► M4 ──► M5 ──► M6
-                      └─ commit "khóa danh sách" TRƯỚC khi verify
-```
-
-### Quy ước git
-- Mỗi người một nhánh: `nhat-data`, `hung-detector`, `loc-method`, `thang-report` → merge vào `main` qua Pull Request, một người khác review.
-- Không commit `data/`, `outputs/`; cache chia sẻ qua Google Drive.
-- Không ai sửa `locked_lists.csv` sau commit khóa.
+Xem [PHAN_CONG.md](PHAN_CONG.md): vai trò, milestone M1–M6 và checklist của từng thành viên.
 
 ---
 

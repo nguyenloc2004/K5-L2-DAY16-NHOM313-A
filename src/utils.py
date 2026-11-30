@@ -66,3 +66,52 @@ def match(
         if best_g >= 0:
             matched[best_g] = p
     return matched
+
+
+# ---------------------------------------------------------------------------
+# Kiểm chứng lỗi mục tiêu (DÙNG NHÃN GT -> chỉ dùng trên dev, hoặc trên pool
+# SAU KHI đã khóa danh sách). Tuyệt đối không gọi trong hàm tính điểm proposed.
+# ---------------------------------------------------------------------------
+
+PERSON_CATEGORY_ID = 1  # category_id của "person" trong COCO
+
+
+def gt_people(coco_anns: Sequence[dict]) -> list[list[float]]:
+    """Lấy box người hợp lệ (iscrowd=0) từ annotation COCO của MỘT ảnh, dạng xyxy.
+
+    coco_anns: danh sách dict COCO, vd từ coco.loadAnns(coco.getAnnIds(imgIds=...)).
+    Annotation không phải người hoặc iscrowd=1 bị bỏ qua.
+    """
+    return [
+        xywh_to_xyxy(a["bbox"])
+        for a in coco_anns
+        if a.get("category_id") == PERSON_CATEGORY_ID and not a.get("iscrowd", 0)
+    ]
+
+
+def missed_small_people(
+    coco_anns: Sequence[dict],
+    preds: Sequence[Sequence[float]],
+    small_h: float = 32,
+    conf_op: float = 0.30,
+    iou_thr: float = 0.50,
+) -> list[list[float]]:
+    """Trả về danh sách box người NHỎ (GT) bị detector bỏ sót trong một ảnh.
+
+    Quy tắc (protocol v1, PLAN.md mục 0):
+    1. GT = mọi người iscrowd=0 (cả to lẫn nhỏ, để so khớp công bằng như COCO).
+    2. Dự đoán = các box person có conf >= conf_op (ngưỡng hoạt động).
+    3. So khớp tham lam với IoU >= iou_thr.
+    4. Người nhỏ (cao < small_h px) không được khớp -> bị bỏ sót.
+
+    Trả về list để vẽ hình minh họa; dùng is_failure() nếu chỉ cần true/false.
+    """
+    people = gt_people(coco_anns)
+    confident = [p for p in preds if p[4] >= conf_op]
+    matched = match(people, confident, iou_thr)
+    return [g for i, g in enumerate(people) if box_height(g) < small_h and i not in matched]
+
+
+def is_failure(coco_anns: Sequence[dict], preds: Sequence[Sequence[float]], **kw) -> bool:
+    """True nếu ảnh có >= 1 người nhỏ bị bỏ sót (= verified=true trong selected.csv)."""
+    return len(missed_small_people(coco_anns, preds, **kw)) > 0

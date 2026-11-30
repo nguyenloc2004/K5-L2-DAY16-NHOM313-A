@@ -7,12 +7,13 @@
 
 | Thành viên | Vai | Sở hữu | Mục báo cáo phụ trách |
 |---|---|---|---|
-| **Minh Thắng** (trưởng nhóm) | Kiểm chứng, báo cáo & điều phối | `src/04_verify.py`, `src/05_report.py`, `A/evidence/selected.csv`, `A/README.md` | Đối chứng và kết quả · Demo và đóng góp |
+| **Minh Thắng** | Kiểm chứng & báo cáo | `src/04_verify.py`, `src/05_report.py`, `A/evidence/selected.csv`, `A/README.md` | Đối chứng và kết quả · Demo và đóng góp |
 | **Hùng Nguyễn** | Detector & hạ tầng | `src/config.py`, `src/02_run_detector.py`, `requirements.txt`, `notebooks/demo.ipynb` | Cài đặt và chạy lại |
-| **Hữu Lộc** | Phương pháp (P1–P3) | `src/utils.py`, `src/03_score_and_select.py` | Vấn đề và nghiên cứu · Phân tích lỗi |
+| **Hữu Lộc** (trưởng nhóm) | Phương pháp (P1–P3) & điều phối | `src/utils.py`, `src/03_score_and_select.py`, `PLAN.md`, `PHAN_CONG.md` | Vấn đề và nghiên cứu · Phân tích lỗi |
 | **Văn Nhất** | Dữ liệu & quyền | `src/01_prepare_data.py`, `A/data_manifest.csv`, `A/submission.json`, `A/evidence/figures/` | Dữ liệu và quyền sử dụng |
 
 > Thắng **không viết proposed** → phần kiểm chứng khách quan hơn.
+> Lộc là trưởng nhóm: chốt các quyết định protocol, theo dõi tiến độ, duyệt merge vào `main`, gửi link nộp bài.
 
 ## 2. Milestone tổng quan
 
@@ -32,13 +33,13 @@ M1 ──► M2 ──► M3 ──► M4 ──► M5 ──► M6
 
 ## 3. Việc của từng người
 
-### 👑 Minh Thắng · Kiểm chứng, báo cáo & điều phối
-- **M1** – [ ] Đọc kỹ `A/README.md`; dựng dàn ý báo cáo + bảng kết quả rỗng; theo dõi tiến độ cả nhóm.
+### 🔍 Minh Thắng · Kiểm chứng & báo cáo
+- **M1** – [ ] Đọc kỹ `A/README.md`; dựng dàn ý báo cáo + bảng kết quả rỗng.
 - **M2** – [ ] Viết `04_verify.py` (đọc `locked_lists.csv` + nhãn GT → `selected.csv`), chạy thử với dữ liệu giả.
 - **M3** – [ ] Review chéo `utils.py` của Lộc; kiểm tay 5 ảnh dev để xác nhận hàm `is_failure()` đúng.
 - **M4** – [ ] *Chỉ sau commit khóa*: chạy `04_verify.py` → `A/evidence/selected.csv`; chạy `python check.py A`.
 - **M5** – [ ] `05_report.py`: bảng chính (`a/50` vs `b/50`, chênh lệch điểm %), bảng phụ P1–P3, đường cong theo K.
-- **M6** – [ ] Ráp báo cáo 6 mục; điền bảng đóng góp; đối chiếu mọi con số với output script; gửi link.
+- **M6** – [ ] Ráp báo cáo 6 mục; điền bảng đóng góp; đối chiếu mọi con số với output script.
 
 ### 🖥️ Hùng Nguyễn · Detector & hạ tầng
 - **M1** – [ ] Tạo Colab/venv Python 3.11; viết `config.py` (seed 16, K = 50, conf 0.30, IoU 0.50, ngưỡng 32 px) và `requirements.txt`.
@@ -48,13 +49,14 @@ M1 ──► M2 ──► M3 ──► M4 ──► M5 ──► M6
 - **M5** – [ ] Hoàn thiện demo (< 2 phút); viết mục "Cài đặt và chạy lại".
 - **M6** – [ ] Clone repo sạch về chạy thử demo; kiểm người chấm xem được repo.
 
-### 🧠 Hữu Lộc · Phương pháp
+### 👑 Hữu Lộc · Trưởng nhóm · Phương pháp
+- **Xuyên suốt** – [ ] Điều phối: tạo nhóm chat/Drive chung, nhắc mốc, gỡ nghẽn giữa các thành viên, duyệt Pull Request vào `main`, ghi thay đổi protocol vào [PLAN.md](PLAN.md) mục 5.
 - **M1** – [ ] Đọc COCO paper (định nghĩa small object) + SAHI paper; viết `utils.py`: `iou()`, `match()` (so khớp tham lam) kèm 3 test tay.
 - **M2** – [ ] Hàm `is_failure(image)` dùng GT; hàm điểm P1 (near-miss) và P2 (chênh lệch SAHI), test trên dữ liệu giả.
 - **M3** – [ ] Đo precision@K của P1, P2, (P3), P1+P2 **trên dev** → chọn proposed chính, báo cả nhóm.
 - **M4** – [ ] `03_score_and_select.py` trên pool → `outputs/locked_lists.csv` → **commit + push "khóa danh sách"**.
 - **M5** – [ ] Phân tích ≥ 1 ca proposed chọn sai; viết mục "Vấn đề và nghiên cứu" (giả thuyết, tài liệu, lý do chọn).
-- **M6** – [ ] Tập dượt demo + giải thích ca sai (người trình bày).
+- **M6** – [ ] Tập dượt demo + giải thích ca sai (người trình bày); duyệt bản cuối và **gửi link nộp bài** theo hướng dẫn Lab Coach.
 
 ### 📦 Văn Nhất · Dữ liệu & quyền
 - **M1** – [ ] Tải `val2017.zip` + `annotations_trainval2017.zip` lên Drive chung.
@@ -66,7 +68,7 @@ M1 ──► M2 ──► M3 ──► M4 ──► M5 ──► M6
 
 ### 👥 Cả nhóm
 - **M1** – [ ] Thống nhất định nghĩa trong [PLAN.md](PLAN.md) mục 0.
-- **M6** – [ ] Review chéo báo cáo 15'; push; gửi link theo hướng dẫn Lab Coach.
+- **M6** – [ ] Review chéo báo cáo 15'; push.
 
 ## 4. Phụ thuộc & điểm nghẽn
 
@@ -79,7 +81,7 @@ M1 ──► M2 ──► M3 ──► M4 ──► M5 ──► M6
 
 ## 5. Quy ước làm việc
 
-- **Nhánh git:** `thang-report`, `hung-detector`, `loc-method`, `nhat-data` → merge vào `main` qua Pull Request, một người khác review.
+- **Nhánh git:** `thang-report`, `hung-detector`, `loc-method`, `nhat-data` → merge vào `main` qua Pull Request, một người khác review; Lộc duyệt merge cuối.
 - **Không commit** `data/`, `outputs/`; cache chia sẻ qua Google Drive.
 - **Không ai sửa** `locked_lists.csv` sau commit khóa.
 - **Đổi protocol** (ngưỡng, K, định nghĩa) → báo cả nhóm và ghi vào [PLAN.md](PLAN.md) mục 5.

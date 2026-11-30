@@ -78,11 +78,15 @@ Kết quả ví dụ: đối chứng 0/2, cách của nhóm 1/2, chênh lệch *
 
 ## Khung báo cáo nộp bài
 
-Điền nội dung thật dưới từng mục sau.
+Khung nháp M1 của NHOM313; các ô `?` và nội dung chờ sẽ được thay bằng kết quả thực tế trước khi nộp. Phân công theo [PHAN_CONG.md](../PHAN_CONG.md), thông số theo [PLAN.md](../PLAN.md).
 
 ### Vấn đề và nghiên cứu
 
-[Nêu phạm vi, giả thuyết, ít nhất một tài liệu kỹ thuật đáng tin cậy đã đọc và lý do chọn phương pháp.]
+**Người cung cấp: Hữu Lộc.**
+
+- Phạm vi: tìm ảnh có người nhỏ bị YOLOv8n bỏ sót, so sánh với chọn ngẫu nhiên.
+- Cần bổ sung: giả thuyết, phương pháp proposed chốt trên dev và lý do chọn.
+- Cần bổ sung: ít nhất một tài liệu kỹ thuật đáng tin cậy đã đọc (COCO/SAHI; CLIP nếu dùng P3).
 
 ### Dữ liệu và quyền sử dụng
 
@@ -94,16 +98,52 @@ Detector theo protocol là Ultralytics YOLOv8n (`yolov8n.pt`), giấy phép AGPL
 
 ### Cài đặt và chạy lại
 
-[Ghi phiên bản thư viện, lệnh hoặc thứ tự ô notebook, cấu hình và một bước có thể chạy lại khi demo.]
+**Người cung cấp: Hùng Nguyễn.**
+
+- Cần bổ sung: phiên bản Python/thư viện, phần cứng, cách lấy dữ liệu/cache và cài `requirements.txt`.
+- Cần bổ sung: lệnh chạy các bước `01 → 05`, cấu hình thực tế và cách chạy notebook demo.
+- Theo kế hoạch: YOLOv8n, ảnh đầu vào 640, chỉ lớp person; lưu dự đoán từ conf 0.05. Demo khoảng 10 ảnh trong dưới 2 phút; thời gian đo thực tế: ?
 
 ### Đối chứng và kết quả
 
-[Nêu đối chứng, điều kiện so sánh, bảng kết quả, đơn vị đếm và đường dẫn tới bằng chứng. Ghi tử số và mẫu số với các tỷ lệ.]
+**Người tổng hợp: Minh Thắng; Lộc cung cấp danh sách khóa và tên proposed, Hùng cung cấp cache, Nhất cung cấp GT và manifest.**
+
+- So sánh trên cùng pool, cùng K = 50 và cùng quy tắc kiểm chứng; đơn vị đếm là ảnh. Baseline chọn ngẫu nhiên với seed 16; proposed: ? (chốt trên dev).
+- Ảnh lỗi có ít nhất một người trong GT cao < 32 px, `iscrowd=0`, không được dự đoán person khớp với conf ≥ 0.30 và IoU ≥ 0.50. So khớp tham lam một-một trên tọa độ ảnh gốc.
+- Chỉ kiểm chứng pool sau commit khóa danh sách. Mã commit/thời điểm khóa: ?; bằng chứng: `evidence/locked_lists.csv` và `evidence/selected.csv`.
+
+Bảng dưới chưa có số liệu thực nghiệm:
+
+| Cách | Ảnh lỗi / K | Tỷ lệ |
+| --- | --- | --- |
+| Baseline (ngẫu nhiên) | ?/50 | ?% |
+| Proposed (?) | ?/50 | ?% |
+| Chênh lệch (proposed − baseline) | — | ? điểm % |
+
+- Chênh lệch = `(b/50 − a/50) × 100` điểm phần trăm. Nếu baseline bằng 0, chỉ báo chênh lệch, không báo số lần tăng.
+- Cần bổ sung ở M5: bảng phụ các phương pháp đã thử (ghi rõ thử thách bổ sung) và đường cong K = 10/20/50/100 từ danh sách đã khóa đủ mẫu.
+- Cần đối chiếu mọi con số với `check.py A` và `05_report.py`; không thay đổi danh sách hay số liệu chính theo kết quả xem ảnh bằng mắt.
 
 ### Phân tích lỗi và bước tiếp theo
 
-[Mô tả ít nhất một ca sai hoặc một giới hạn của phương pháp. Nêu cách xử lý hoặc cách kiểm chứng tiếp.]
+**Người cung cấp: Hữu Lộc; Văn Nhất cung cấp ghi chú kiểm tay và ảnh minh họa.**
+
+- Cần bổ sung ít nhất một ca proposed chọn sai: `sample_id`, kết quả kiểm chứng, lý do điểm cao và nguyên nhân sai.
+- Cần bổ sung: giới hạn của phương pháp/nhãn GT, cách xử lý hoặc kiểm chứng tiếp; ghi chú GT đáng ngờ được phân tích riêng, không sửa số liệu chính.
+- Cần bổ sung ít nhất 3 ảnh minh họa được phép chia sẻ (có ca đúng và ca sai), kèm nguồn; GT xanh, dự đoán đỏ, người nhỏ bị sót khoanh vàng.
 
 ### Demo và đóng góp
 
-[Ghi mỗi thành viên làm gì, bước đã demo và lời giải thích một ca sai. Nếu có thử thách bổ sung, dẫn tới phần minh chứng.]
+**Người tổng hợp: Minh Thắng; Hùng Nguyễn cung cấp demo, Hữu Lộc cung cấp phần giải thích ca sai; cả nhóm xác nhận đóng góp thực tế.**
+
+- Cần bổ sung: link/lệnh chạy `notebooks/demo.ipynb`, các bước đã demo, số ảnh và thời gian chạy thực tế.
+- Cần bổ sung: `sample_id` của ca sai được giải thích khi demo; đường dẫn minh chứng thử thách bổ sung nếu có.
+
+Bảng phân công dưới đây sẽ được cập nhật bằng công việc thực tế ở M6:
+
+| Thành viên | Nhiệm vụ theo phân công | Kết quả thực tế |
+| --- | --- | --- |
+| Minh Thắng | Script kiểm chứng, bảng/biểu đồ, Đối chứng và kết quả, Demo và đóng góp; ráp báo cáo | Chờ cập nhật M6 |
+| Hùng Nguyễn | Môi trường, cấu hình, detector/cache, notebook demo; Cài đặt và chạy lại | Chờ cập nhật M6 |
+| Hữu Lộc | Phương pháp, utils, khóa danh sách, nghiên cứu/phân tích lỗi; điều phối, duyệt và nộp bài | Chờ cập nhật M6 |
+| Văn Nhất | Dữ liệu, manifest, protocol, quyền sử dụng và ảnh minh họa | Chờ cập nhật M6 |

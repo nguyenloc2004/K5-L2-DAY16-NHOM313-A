@@ -1,19 +1,21 @@
-"""M2 synthetic I/O tests; no real COCO/pool GT or Loc's utils required.
+"""Synthetic I/O and integration tests; no real COCO/pool GT required.
 
 Run: python -m unittest discover -s tests -v
-These tests validate the pipeline, not the still-pending real is_failure().
+Includes a call to Loc's real is_failure() on synthetic annotations.
 """
 
 import csv
 import importlib.util
 import json
 from pathlib import Path
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
 SPEC = importlib.util.spec_from_file_location("verify", ROOT / "src/04_verify.py")
 verify = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(verify)
@@ -45,7 +47,7 @@ class VerifyTests(unittest.TestCase):
                  "bbox": [10, 20, 8, 12]},
                 {"id": 2, "image_id": 2, "category_id": 1, "iscrowd": 0,
                  "bbox": [30, 40, 10, 20]},
-                # Both annotations on image 3 must be ignored by the reader.
+                # Preserve these annotations; utils must ignore them as targets.
                 {"id": 3, "image_id": 3, "category_id": 1, "iscrowd": 1,
                  "bbox": [1, 2, 3, 4]},
                 {"id": 4, "image_id": 3, "category_id": 2, "iscrowd": 0,
@@ -71,15 +73,10 @@ class VerifyTests(unittest.TestCase):
     def test_four_rows_and_consistent_overlap(self):
         calls = []
 
-        def synthetic_checker(gt_people, preds):
+        def synthetic_checker(coco_anns, preds):
             # Explicit fixture answers, NOT a replacement matching algorithm.
-            calls.append((gt_people, preds))
-            answers = {
-                "[[10, 20, 18, 32]]": True,
-                "[[30, 40, 40, 60]]": False,
-                "[]": False,
-            }
-            return answers[str(gt_people)]
+            calls.append((coco_anns, preds))
+            return {1: True, 2: False, 3: False}[coco_anns[0]["image_id"]]
 
         rows = self.run_verify(synthetic_checker)
         with self.paths["output_path"].open(encoding="utf-8", newline="") as stream:
@@ -88,9 +85,15 @@ class VerifyTests(unittest.TestCase):
             self.assertEqual(list(reader), [dict(row, rank=str(row["rank"])) for row in rows])
         self.assertEqual([row["verified"] for row in rows], ["true", "false", "true", "false"])
         self.assertEqual(len(calls), 3)  # Four rows, three unique images.
+        self.assertEqual(calls[0][0], [self.coco["annotations"][0]])
         self.assertEqual(calls[1][1], self.predictions["img-2"])
-        self.assertEqual(calls[2][0], [])  # Crowd and non-person GT were removed.
+        self.assertEqual(calls[2][0], self.coco["annotations"][2:])
         self.assertTrue(all(row["reference"] == verify.REFERENCE for row in rows))
+
+    def test_real_is_failure_integration(self):
+        rows = self.run_verify(verify.load_checker())
+        self.assertEqual([row["verified"] for row in rows],
+                         ["true", "false", "true", "false"])
 
     def test_missing_predictions_are_not_silent_no_detections(self):
         del self.predictions["img-1"]

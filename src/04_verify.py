@@ -1,10 +1,10 @@
 """M2: read locked selections, COCO GT and plain YOLO cache; write evidence.
 
-Integration contract to confirm with Loc at M3:
-    utils.is_failure(gt_people, preds) -> bool
-    gt_people: non-crowd person boxes [x1, y1, x2, y2], original pixels.
+Integration contract with Loc's utils:
+    utils.is_failure(coco_anns, preds) -> bool
+    coco_anns: original COCO annotation dicts for one image (bbox is xywh).
     preds: person predictions [x1, y1, x2, y2, confidence], original pixels.
-Small-height filtering, confidence filtering and matching belong to utils.
+Person/crowd filtering, box conversion, thresholds and matching belong to utils.
 
 Real pool verification requires --lock-commit before any GT is opened.
 Run from the repository root, for example:
@@ -60,7 +60,7 @@ def load_checker():
     except ImportError as exc:
         raise RuntimeError(
             "Missing src/utils.py or is_failure(). Confirm Loc's "
-            "is_failure(gt_people, preds) interface before real verification."
+            "is_failure(coco_anns, preds) interface before real verification."
         ) from exc
     return is_failure
 
@@ -69,7 +69,7 @@ def verify(locked_path, annotations_path, predictions_path, splits_path,
            manifest_path, output_path, *, checker, k=50):
     """I/O pipeline; caller must check the lock before using real pool GT.
 
-Tests inject a synthetic checker. Production uses Loc's utils.is_failure().
+Tests use synthetic data. Production uses Loc's utils.is_failure().
 Only baseline/proposed ranks 1..k are written; supplementary lists stay intact.
 """
     if k < 1:
@@ -128,8 +128,8 @@ Only baseline/proposed ranks 1..k are written; supplementary lists stay intact.
     with Path(annotations_path).open(encoding="utf-8-sig") as stream:
         coco = json.load(stream)
     person_ids = {cat["id"] for cat in coco["categories"] if cat["name"] == "person"}
-    if len(person_ids) != 1:
-        raise ValueError("COCO annotations must define exactly one person category")
+    if person_ids != {1}:
+        raise ValueError("COCO annotations must define person category_id=1 for utils")
     images = {image["id"]: image for image in coco["images"]}
     gt_by_image = {coco_id: [] for coco_id in coco_ids.values()}
     for sid, coco_id in coco_ids.items():
@@ -138,14 +138,14 @@ Only baseline/proposed ranks 1..k are written; supplementary lists stay intact.
         if images[coco_id]["file_name"] != splits[sid]["file_name"]:
             raise ValueError(f"{sid}: COCO file name differs from splits")
     for ann in coco["annotations"]:
-        if (ann["image_id"] not in gt_by_image
-                or ann["category_id"] not in person_ids or ann.get("iscrowd", 0) != 0):
+        if ann["image_id"] not in gt_by_image:
             continue
         x, y, width, height = ann["bbox"]
         if (not all(math.isfinite(float(v)) for v in (x, y, width, height))
                 or width <= 0 or height <= 0):
             raise ValueError(f"Annotation {ann.get('id')}: invalid COCO bbox")
-        gt_by_image[ann["image_id"]].append([x, y, x + width, y + height])
+        # Preserve COCO annotations: utils owns conversion and target filtering.
+        gt_by_image[ann["image_id"]].append(ann)
 
     # Evaluate each image once, even if it occurs in both methods.
     verdicts = {}

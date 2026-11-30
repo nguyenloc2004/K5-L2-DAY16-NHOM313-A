@@ -141,3 +141,4 @@ lab16/
 | Ngày | Phiên bản | Thay đổi | Lý do |
 |---|---|---|---|
 | 2026-11-30 | v1 | Khởi tạo | — |
+| 2026-11-30 | v1 | Chốt proposed = P1+P2 (không đổi ngưỡng) | Dev top-50: P1+P2 40/50, P1 39/50, P2 39/50, random 12/50 (`A/evidence/dev_results.csv`) |

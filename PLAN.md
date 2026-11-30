@@ -119,7 +119,8 @@ lab16/
 
 ## 3. Phân công & milestone
 
-Xem [PHAN_CONG.md](PHAN_CONG.md): vai trò, milestone M1–M6 và checklist của từng thành viên.
+- Vai trò & checklist từng người: [PHAN_CONG.md](PHAN_CONG.md)
+- Milestone M1–M6 chi tiết (mục tiêu, cách làm, điều kiện xong, bẫy): [MILESTONES.md](MILESTONES.md)
 
 ---
 

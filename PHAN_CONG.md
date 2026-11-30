@@ -1,7 +1,7 @@
 # Phân công · NHOM313 · Day 16 · Đề A
 
 > Đề: tìm ảnh có **người nhỏ bị detector bỏ sót**, so sánh cách của nhóm với chọn ngẫu nhiên.
-> Kế hoạch kỹ thuật & protocol: [PLAN.md](PLAN.md) · Đề gốc: [A/README.md](A/README.md)
+> Kế hoạch kỹ thuật & protocol: [PLAN.md](PLAN.md) · Milestone chi tiết: [MILESTONES.md](MILESTONES.md) · Đề gốc: [A/README.md](A/README.md)
 
 ## 1. Thành viên & vai trò
 
@@ -15,23 +15,15 @@
 > Thắng **không viết proposed** → phần kiểm chứng khách quan hơn.
 > Lộc là trưởng nhóm: chốt các quyết định protocol, theo dõi tiến độ, duyệt merge vào `main`, gửi link nộp bài.
 
-## 2. Milestone tổng quan
+## 2. Milestone
 
-| Mốc | Tên | Hạn | Cần xong trước | Điều kiện hoàn thành |
-|---|---|---|---|---|
-| **M1** | Khởi động | H+1h | — | Môi trường chạy được, dữ liệu đã tải, `utils.py` có test |
-| **M2** | Dữ liệu & dự đoán | H+3h | M1 | Manifest hợp lệ, có cache dự đoán cho 1300 ảnh |
-| **M3** | Chốt phương pháp trên DEV | H+4.5h | M2 | Tên proposed ghi vào `submission.json`, cả nhóm đồng ý |
-| **M4** | Khóa danh sách → Kiểm chứng | H+5.5h | M3 | Có commit "khóa danh sách"; `selected.csv` đủ 100 dòng; `check.py A` sạch |
-| **M5** | Kết quả & minh họa | H+6.5h | M4 | Bảng kết quả, ≥ 3 ảnh minh họa, ≥ 1 ca sai đã phân tích |
-| **M6** | Nộp bài | H+7.5h | M5 | Báo cáo 6 mục, `status=completed`, link repo đã gửi |
+Mốc, hạn, mục tiêu, cách làm chi tiết và điều kiện hoàn thành: xem **[MILESTONES.md](MILESTONES.md)**.
 
-```
-M1 ──► M2 ──► M3 ──► M4 ──► M5 ──► M6
-                      └─ commit "khóa danh sách" TRƯỚC khi verify
-```
+| M1 Khởi động | M2 Dữ liệu & dự đoán | M3 Chốt phương pháp | M4 Khóa → Kiểm chứng | M5 Kết quả & hình | M6 Nộp bài |
+|---|---|---|---|---|---|
+| H+1h | H+3h | H+4.5h | H+5.5h | H+6.5h | H+7.5h |
 
-## 3. Việc của từng người
+## 3. Việc của từng người (checklist ngắn)
 
 ### 🔍 Minh Thắng · Kiểm chứng & báo cáo
 - **M1** – [ ] Đọc kỹ `A/README.md`; dựng dàn ý báo cáo + bảng kết quả rỗng.
@@ -70,16 +62,7 @@ M1 ──► M2 ──► M3 ──► M4 ──► M5 ──► M6
 - **M1** – [ ] Thống nhất định nghĩa trong [PLAN.md](PLAN.md) mục 0.
 - **M6** – [ ] Review chéo báo cáo 15'; push.
 
-## 4. Phụ thuộc & điểm nghẽn
-
-| Ai chờ ai | Việc bị chờ | Cách gỡ nếu chậm |
-|---|---|---|
-| Lộc chờ Hùng | Cache dự đoán (M2) | Hùng chia sẻ trước cache của 50 ảnh dev để Lộc phát triển |
-| Hùng chờ Nhất | Danh sách dev/pool (M2) | Nhất đẩy danh sách id trước, manifest hoàn thiện sau |
-| Thắng chờ Lộc | Commit khóa danh sách (M4) | Không gỡ — **bắt buộc** phải chờ |
-| Nhất chờ Thắng | `selected.csv` để chọn ảnh minh họa (M5) | Chọn trước ảnh từ dev để làm mẫu hình |
-
-## 5. Quy ước làm việc
+## 4. Quy ước làm việc
 
 - **Nhánh git:** `thang-report`, `hung-detector`, `loc-method`, `nhat-data` → merge vào `main` qua Pull Request, một người khác review; Lộc duyệt merge cuối.
 - **Không commit** `data/`, `outputs/`; cache chia sẻ qua Google Drive.

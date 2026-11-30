@@ -139,7 +139,9 @@ python check.py A                                                   # soát đ�
 
 Các bước 03–05 là tất định: chạy lại cho cùng file (đã kiểm `locked_lists.csv` trùng từng byte). Test: `python tests/test_utils.py`, `tests/test_m2.py`, `tests/test_select.py`, `python -m unittest discover -s tests` (test của `04_verify.py`).
 
-**Bước chạy lại khi demo:** [notebooks/demo.ipynb](../notebooks/demo.ipynb) chạy toàn chuỗi detector → điểm P1/P2 → kiểm chứng → vẽ hình trên 10 ảnh pool (5 proposed, 5 baseline). Nếu máy có `ultralytics` thì chạy lại YOLOv8n thật; không có thì đọc cache. Bản đọc cache chạy hết **1,4 giây** trên laptop.
+**Bước chạy lại khi demo:**
+- [notebooks/demo.ipynb](../notebooks/demo.ipynb) (demo chính): chạy **trực tiếp** YOLOv8n + SAHI trên 10 ảnh dev (5 có người nhỏ, 5 không, seed 16), tính P1, P2, P1+P2, kiểm chứng bằng nhãn train2017 và vẽ 3 ảnh điểm cao nhất; thiết kế để chạy dưới 2 phút trên Colab GPU, tự cài thư viện còn thiếu.
+- [notebooks/demo_cache.ipynb](../notebooks/demo_cache.ipynb) (dự phòng, không cần GPU): phát lại chuỗi điểm → kiểm chứng → vẽ hình trên 10 ảnh **pool** của hai danh sách đã khóa, đọc từ cache; chạy hết **1,4 giây** trên laptop.
 
 ### Đối chứng và kết quả
 
@@ -203,15 +205,15 @@ Proposed chọn sai 3/50 ảnh. Nhóm xem lại từng ảnh bằng mắt; **kh�
 
 ### Demo và đóng góp
 
-**Demo.** Chạy [notebooks/demo.ipynb](../notebooks/demo.ipynb) từ ô 1 đến ô 5 (10 ảnh pool, 1,4 giây khi đọc cache): ô 3 in điểm P1/P2 (không dùng nhãn), ô 4 mở nhãn và đếm người nhỏ bị bỏ sót — trên 10 ảnh demo proposed 4/5, baseline 0/5. **Ca sai được giải thích khi demo: `img-163057`** (nằm trong 10 ảnh demo) — điểm P1 = 25 rất cao vì người ở xa thật sự bị bỏ sót, nhưng họ nằm trong vùng `iscrowd=1` của COCO nên không được tính là mục tiêu.
+**Demo.** Chạy [notebooks/demo.ipynb](../notebooks/demo.ipynb) trên Colab GPU để cho thấy detector + SAHI chạy lại thật trên 10 ảnh dev. Nếu không có GPU, chạy [notebooks/demo_cache.ipynb](../notebooks/demo_cache.ipynb) từ ô 1 đến ô 5 (10 ảnh pool, 1,4 giây): ô 3 in điểm P1/P2 (không dùng nhãn), ô 4 mở nhãn và đếm người nhỏ bị bỏ sót — trên 10 ảnh demo proposed 4/5, baseline 0/5. **Ca sai được giải thích khi demo: `img-163057`** (nằm trong 10 ảnh demo) — điểm P1 = 25 rất cao vì người ở xa thật sự bị bỏ sót, nhưng họ nằm trong vùng `iscrowd=1` của COCO nên không được tính là mục tiêu.
 
 **Đóng góp** (theo commit trên GitHub):
 
 | Thành viên | Đóng góp thực tế | Minh chứng |
 | --- | --- | --- |
-| Hữu Lộc (trưởng nhóm) | Kế hoạch, phân công, milestone; `utils.py` (IoU, so khớp, `is_failure`), `scoring.py` (P1, P2, kết hợp hạng), thí nghiệm dev `03a`, chọn & khóa danh sách `03`; `05_report.py`, ảnh minh họa, notebook demo, phân tích lỗi, ráp báo cáo; duyệt merge | `src/utils.py`, `src/scoring.py`, `src/03a_dev_experiment.py`, `src/03_score_and_select.py`, `src/05_report.py`, commit khóa `e13731b` |
+| Hữu Lộc (trưởng nhóm) | Kế hoạch, phân công, milestone; `utils.py` (IoU, so khớp, `is_failure`), `scoring.py` (P1, P2, kết hợp hạng), thí nghiệm dev `03a`, chọn & khóa danh sách `03`; `05_report.py`, ảnh minh họa, notebook `demo_cache`, phân tích lỗi, ráp báo cáo; duyệt merge | `src/utils.py`, `src/scoring.py`, `src/03a_dev_experiment.py`, `src/03_score_and_select.py`, `src/05_report.py`, commit khóa `e13731b` |
 | Minh Thắng | Khung báo cáo; `04_verify.py` kiểm chứng sau khóa (kiểm tra commit khóa, quyền, nhãn) kèm test | `src/04_verify.py`, `tests/test_verify.py` |
-| Hùng Nguyễn | `config.py`, `requirements.txt` (chốt phiên bản trên Colab T4); `02_run_detector.py`, chạy YOLOv8n + SAHI tạo cache 1.300 ảnh | `src/config.py`, `src/02_run_detector.py` |
+| Hùng Nguyễn | `config.py`, `requirements.txt` (chốt phiên bản trên Colab T4); `02_run_detector.py`, chạy YOLOv8n + SAHI tạo cache 1.300 ảnh; notebook demo chạy trực tiếp detector | `src/config.py`, `src/02_run_detector.py`, `notebooks/demo.ipynb` |
 | Văn Nhất | `01_prepare_data.py`: chia dev/pool, manifest 1.300 dòng với giấy phép và SHA-256; điền protocol và mục *Dữ liệu và quyền sử dụng* | `src/01_prepare_data.py`, `A/data_manifest.csv` |
 
 Ghi chú: một phần mã và văn bản được soạn với hỗ trợ của trợ lý AI (Claude Code); nhóm đã chạy, kiểm tra kết quả và chịu trách nhiệm về nội dung.

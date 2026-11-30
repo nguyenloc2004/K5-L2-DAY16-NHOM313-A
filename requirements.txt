@@ -1,0 +1,11 @@
+# Các thư viện cốt lõi cho Day 16 · Đề A (NHOM313)
+# Sau khi cài và kiểm tra trên Colab/venv Python 3.11+, cập nhật thêm phiên bản cụ thể (==x.y.z)
+ultralytics
+pycocotools
+sahi
+pandas
+numpy
+pillow
+matplotlib
+tqdm
+# open_clip_torch  # Bỏ comment nếu nhóm chốt dùng P3 (CLIP)

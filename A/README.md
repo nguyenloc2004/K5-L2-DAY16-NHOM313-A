@@ -209,11 +209,11 @@ Proposed chọn sai 3/50 ảnh. Nhóm xem lại từng ảnh bằng mắt; **kh�
 
 **Đóng góp** (theo commit trên GitHub):
 
-| Thành viên | Đóng góp thực tế | Minh chứng |
-| --- | --- | --- |
-| Hữu Lộc (trưởng nhóm) | Kế hoạch, phân công, milestone; `utils.py` (IoU, so khớp, `is_failure`), `scoring.py` (P1, P2, kết hợp hạng), thí nghiệm dev `03a`, chọn & khóa danh sách `03`; `05_report.py`, ảnh minh họa, notebook `demo_cache`, phân tích lỗi, ráp báo cáo; duyệt merge | `src/utils.py`, `src/scoring.py`, `src/03a_dev_experiment.py`, `src/03_score_and_select.py`, `src/05_report.py`, commit khóa `e13731b` |
-| Minh Thắng | Khung báo cáo; `04_verify.py` kiểm chứng sau khóa (kiểm tra commit khóa, quyền, nhãn) kèm test | `src/04_verify.py`, `tests/test_verify.py` |
-| Hùng Nguyễn | `config.py`, `requirements.txt` (chốt phiên bản trên Colab T4); `02_run_detector.py`, chạy YOLOv8n + SAHI tạo cache 1.300 ảnh; notebook demo chạy trực tiếp detector | `src/config.py`, `src/02_run_detector.py`, `notebooks/demo.ipynb` |
-| Văn Nhất | `01_prepare_data.py`: chia dev/pool, manifest 1.300 dòng với giấy phép và SHA-256; điền protocol và mục *Dữ liệu và quyền sử dụng* | `src/01_prepare_data.py`, `A/data_manifest.csv` |
+| Thành viên | MSV | Đóng góp thực tế | Minh chứng |
+| --- | --- | --- | --- |
+| Nguyễn Hữu Lộc (trưởng nhóm) | 2A202603313 | Kế hoạch, phân công, milestone; `utils.py` (IoU, so khớp, `is_failure`), `scoring.py` (P1, P2, kết hợp hạng), thí nghiệm dev `03a`, chọn & khóa danh sách `03`; `05_report.py`, ảnh minh họa, notebook `demo_cache`, phân tích lỗi, ráp báo cáo; duyệt merge | `src/utils.py`, `src/scoring.py`, `src/03a_dev_experiment.py`, `src/03_score_and_select.py`, `src/05_report.py`, commit khóa `e13731b` |
+| Lê Minh Thắng | 2A202603292 | Khung báo cáo; `04_verify.py` kiểm chứng sau khóa (kiểm tra commit khóa, quyền, nhãn) kèm test | `src/04_verify.py`, `tests/test_verify.py` |
+| Nguyễn Văn Hùng | 2A202603295 | `config.py`, `requirements.txt` (chốt phiên bản trên Colab T4); `02_run_detector.py`, chạy YOLOv8n + SAHI tạo cache 1.300 ảnh; notebook demo chạy trực tiếp detector | `src/config.py`, `src/02_run_detector.py`, `notebooks/demo.ipynb` |
+| Nguyễn Văn Nhất | 2A202603278 | `01_prepare_data.py`: chia dev/pool, manifest 1.300 dòng với giấy phép và SHA-256; điền protocol và mục *Dữ liệu và quyền sử dụng* | `src/01_prepare_data.py`, `A/data_manifest.csv` |
 
 Ghi chú: một phần mã và văn bản được soạn với hỗ trợ của trợ lý AI (Claude Code); nhóm đã chạy, kiểm tra kết quả và chịu trách nhiệm về nội dung.

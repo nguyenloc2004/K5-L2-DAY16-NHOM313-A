@@ -2,7 +2,7 @@
   "schema": "day16-codex-v1",
   "group_id": "NHOM313",
   "track": "A",
-  "status": "draft",
+  "status": "completed",
   "protocol": {
     "pool": "coco-val2017-1000-seed16",
     "evaluation_unit": "image",

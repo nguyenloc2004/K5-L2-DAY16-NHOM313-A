@@ -39,8 +39,10 @@ try:
     import config as C  # noqa: E402
 
     SEED, SMALL_H, CONF_OP, CONF_LOW, IOU = C.SEED, C.SMALL_H, C.CONF_OP, C.CONF_LOW, C.IOU_MATCH
+    K = C.K
 except (ImportError, AttributeError):
     SEED, SMALL_H, CONF_OP, CONF_LOW, IOU = 16, 32, 0.30, 0.05, 0.50
+    K = 50
 
 ROOT = Path(__file__).resolve().parents[1]
 # Thứ tự ưu tiên khi hòa: cách đơn giản hơn đứng trước.
@@ -141,7 +143,7 @@ def main():
     rows, _, _ = run(ids, gt, plain, sahi, ks)
     print_table(rows, ks)
 
-    k_main = max(ks)
+    k_main = K if K in ks else max(ks)  # protocol: chọn theo precision@K (K=50)
     best = pick_best(rows, k_main)
     rnd = next(r for r in rows if r["method"] == "random" and r["k"] == k_main)
     diff = (best["precision"] - rnd["precision"]) * 100

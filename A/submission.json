@@ -2,7 +2,7 @@
   "schema": "day16-codex-v1",
   "group_id": "NHOM313",
   "track": "A",
-  "status": "draft",
+  "status": "completed",
   "protocol": {
     "pool": "coco-val2017-1000-seed16",
     "evaluation_unit": "image",
@@ -11,7 +11,7 @@
       "seed": 16
     },
     "proposed": {
-      "name": "",
+      "name": "Kết hợp hạng P1 (người nhỏ conf 0,05–0,30 chưa được phát hiện) + P2 (người nhỏ chỉ SAHI phát hiện ở conf ≥ 0,30)",
       "seed": null
     },
     "split_rule": "dev gồm 300 ảnh train2017 có nhãn person. pool gồm 1000 ảnh val2017 lấy mẫu không dựa trên nhãn đối tượng. Cả hai tập chỉ lấy ảnh đủ điều kiện sử dụng và dùng seed 16.",

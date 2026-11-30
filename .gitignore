@@ -1,0 +1,18 @@
+# Dữ liệu & kết quả trung gian (nặng, không đưa lên git)
+data/
+outputs/
+*.pt
+*.zip
+
+# Môi trường Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Hệ điều hành / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.claude/settings.local.json

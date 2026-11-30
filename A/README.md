@@ -86,7 +86,11 @@ Kết quả ví dụ: đối chứng 0/2, cách của nhóm 1/2, chênh lệch *
 
 ### Dữ liệu và quyền sử dụng
 
-[Nêu lý do chọn dữ liệu, cách chia tập, số mẫu hoặc số cảnh và những giới hạn. Ghi quyền của dữ liệu, nhãn và mô hình nếu dùng. Nếu tự thu dữ liệu, mô tả cách xin đồng ý, bảo vệ người tham gia và giới hạn quyền xem. Ghi rõ nguồn nếu dùng dữ liệu diễn cảnh hoặc mô phỏng.]
+Nhóm chọn COCO 2017 vì có nhãn khung bao lớp `person` để kiểm chứng ca người nhỏ bị bỏ sót. Tập `dev` gồm 300 ảnh có nhãn người từ `train2017`, dùng để thử và chọn phương pháp. Kho `pool` gồm 1.000 ảnh từ `val2017`, lấy mẫu từ metadata ảnh đủ điều kiện sử dụng với seed 16. Nhãn đối tượng của `pool` được dùng ở bước kiểm chứng sau khi khóa danh sách. Tập `dev` được chọn có chủ đích để có người trong ảnh, nên tỷ lệ ảnh lỗi trên tập này có thể khác tỷ lệ trên kho `pool`. [Nguồn tải COCO 2017](https://github.com/cocodataset/cocodataset.github.io/blob/master/dataset/download.htm)
+
+Nhãn COCO dùng giấy phép CC BY 4.0. Quyền ảnh được đối chiếu theo trường `license` của từng ảnh trong metadata COCO và ghi cùng link nguồn và SHA-256 trong [manifest](data_manifest.csv). Ảnh chưa xác định được quyền dùng được loại khỏi danh sách chạy. Ảnh có điều khoản ND được đặt `share_allowed=no`. Với ảnh minh họa, nhóm kiểm tra lại trang nguồn để xác nhận quyền công bố bản có vẽ khung và ghi tác giả, giấy phép, link nguồn. [Điều khoản COCO](https://github.com/cocodataset/cocodataset.github.io/blob/master/dataset/termsofuse.htm)
+
+Detector theo protocol là Ultralytics YOLOv8n (`yolov8n.pt`), giấy phép AGPL-3.0. [Giấy phép YOLOv8](https://github.com/ultralytics/yolov8/blob/main/LICENSE)
 
 ### Cài đặt và chạy lại
 

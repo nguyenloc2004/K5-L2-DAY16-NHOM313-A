@@ -1,22 +1,22 @@
 {
   "schema": "day16-codex-v1",
-  "group_id": "",
+  "group_id": "NHOM313",
   "track": "A",
   "status": "draft",
   "protocol": {
-    "pool": "",
+    "pool": "coco-val2017-1000-seed16",
     "evaluation_unit": "image",
     "baseline": {
-      "name": "",
-      "seed": null
+      "name": "Chọn ngẫu nhiên",
+      "seed": 16
     },
     "proposed": {
       "name": "",
       "seed": null
     },
-    "split_rule": "",
-    "verification_rule": "",
-    "k": null,
-    "target_failure": ""
+    "split_rule": "dev gồm 300 ảnh train2017 có nhãn person. pool gồm 1000 ảnh val2017 lấy mẫu không dựa trên nhãn đối tượng. Cả hai tập chỉ lấy ảnh đủ điều kiện sử dụng và dùng seed 16.",
+    "verification_rule": "Sau khi khóa danh sách, đối chiếu nhãn person COCO với dự đoán person của YOLOv8n (imgsz=640, conf >= 0.30). So khớp tham lam theo conf giảm dần với IoU >= 0.50, mỗi dự đoán và mỗi nhãn chỉ được khớp một lần.",
+    "k": 50,
+    "target_failure": "Ảnh có ít nhất một người bị bỏ sót có khung nhãn COCO cao dưới 32 px trên ảnh gốc và iscrowd=0."
   }
 }

@@ -78,7 +78,7 @@ Kết quả ví dụ: đối chứng 0/2, cách của nhóm 1/2, chênh lệch *
 
 ## Khung báo cáo nộp bài
 
-**NHOM313** · Đề A · Repo: https://github.com/nguyenloc2004/K5-L2-DAY16-NHOM313-A · Protocol chi tiết: [PLAN.md](../PLAN.md) mục 0 · Phân công: [PHAN_CONG.md](../PHAN_CONG.md)
+**NHOM313** · Đề A · Repo: https://github.com/nguyenloc2004/K5-L2-DAY16-NguyenHuuLoc-2A202603313 · Protocol chi tiết: [PLAN.md](../PLAN.md) mục 0 · Phân công: [PHAN_CONG.md](../PHAN_CONG.md)
 
 **Tóm tắt:** trên cùng kho 1.000 ảnh COCO val2017 và cùng K = 50, cách của nhóm (P1+P2) tìm được **47/50 (94%)** ảnh có người nhỏ bị YOLOv8n bỏ sót, so với **9/50 (18%)** khi chọn ngẫu nhiên, chênh **+76 điểm phần trăm**. Danh sách được khóa ở commit `e13731b` trước khi mở nhãn pool.
 

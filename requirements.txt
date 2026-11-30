@@ -1,11 +1,13 @@
-# Các thư viện cốt lõi cho Day 16 · Đề A (NHOM313)
-# Sau khi cài và kiểm tra trên Colab/venv Python 3.11+, cập nhật thêm phiên bản cụ thể (==x.y.z)
-ultralytics
-pycocotools
-sahi
-pandas
-numpy
-pillow
-matplotlib
-tqdm
+# Phiên bản đã kiểm chứng trên Google Colab (Tesla T4) · Day 16 · Đề A (NHOM313)
+# Lưu ý: trên Colab sử dụng bản CUDA: torch==2.14.1+cu130, torchvision==0.29.1+cu130
+ultralytics==8.4.222
+pycocotools==2.0.11
+sahi==0.14.1
+pandas==2.2.3
+numpy==2.4.6
+pillow==11.3.0
+matplotlib==3.10.0
+tqdm==4.67.3
+torch==2.14.1
+torchvision==0.29.1
 # open_clip_torch  # Bỏ comment nếu nhóm chốt dùng P3 (CLIP)
